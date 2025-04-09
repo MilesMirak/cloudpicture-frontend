@@ -22,7 +22,7 @@
     >
       <template #bodyCell="{ column, record }">
         <template v-if="column.dataIndex === 'userAvatar'">
-          <a-image :src="record.userAvatar" :width="90" />
+          <a-image :src="record.userAvatar" :width="120" />
         </template>
         <template v-else-if="column.dataIndex === 'userRole'">
           <div v-if="record.userRole === 'admin'">
@@ -52,6 +52,7 @@ const columns = [
   {
     title: 'id',
     dataIndex: 'id',
+    width: 80,
   },
   {
     title: '账号',
@@ -101,8 +102,8 @@ const fetchData = async () => {
     ...searchParams,
   })
   if (res.data.code === 0 && res.data.data) {
-    dataList.value = res.data.data.records
-    total.value = res.data.data.total
+    dataList.value = res.data.data.records ?? []
+    total.value = res.data.data.total ?? 0
   } else {
     console.log('获取用户列表失败,' + res.data.message)
   }

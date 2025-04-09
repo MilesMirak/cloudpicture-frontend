@@ -49,6 +49,7 @@ const handleSubmit = async (values: any) => {
   const res = await userLoginUsingPost(values)
   //登录成功，跳转到登录页
   if (res.data.code === 0 && res.data.data) {
+    await loginUserStore.fetchLoginUser()
     message.success('登录成功')
     router.push({
       path: '/',
